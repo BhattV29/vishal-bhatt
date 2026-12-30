@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" class="contact-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Vishal Bhatt</title>
+  <meta name="description" content="Get in touch with Vishal Bhatt about business analysis and quality analysis work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Red+Hat+Text:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script>
+    // Arriving through the black curtain: start covered, js/curtain.js lifts it.
+    if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("covered");
+  </script>
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <main class="sheet">
+    <h1>Let’s start a project together</h1>
+
+    <!-- The same page stands at the end of index.html: change both. js/contact.js sends the answers to Vishal's inbox through Web3Forms.
+         A * marks an answer that is needed. -->
+    <form action="mailto:bhattvishal6364@gmail.com" method="post" enctype="text/plain">
+      <div class="ask"><label for="name">What’s your name? <span aria-hidden="true">*</span></label><input id="name" name="Name" autocomplete="name" required></div>
+      <div class="ask"><label for="email">What’s your email? <span aria-hidden="true">*</span></label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="ask"><label for="company">What’s the name of your organization?</label><input id="company" name="Organization" autocomplete="organization"></div>
+      <div class="ask"><label for="service">What services are you looking for?</label><input id="service" name="Services"></div>
+      <div class="ask"><label for="message">Your message <span aria-hidden="true">*</span></label><textarea id="message" name="Message" rows="4" maxlength="1500" required></textarea></div>
+      <div class="send"><button class="btn touch" type="submit"><span>Send it!</span></button></div>
+      <p class="after" role="status"></p>
+    </form>
+
+    <div class="face" role="img" aria-label="Vishal Bhatt"></div>
+    <address>
+      <h2>Contact details</h2>
+      <p><a href="mailto:bhattvishal6364@gmail.com"><span>bhattvishal6364@gmail.com</span></a></p>
+      <p><a href="tel:+917001296344"><span>+91 70012 96344</span></a></p>
+    </address>
+  </main>
+
+  <div class="orb-wrap">
+    <button class="orb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="orb-menu"><span><i></i><i></i></span></button>
+    <nav class="orb-menu" id="orb-menu" aria-label="Sections"><ul>
+      <li><a href="index.html#top" data-curtain><span>Home</span></a></li>
+      <li><a href="about.html" data-curtain><span>About</span></a></li>
+      <li><a href="index.html#skills" data-curtain><span>Skills</span></a></li>
+      <li><a href="index.html#projects" data-curtain><span>Projects</span></a></li>
+    </ul>
+      <div class="socials">
+        <h2>Socials</h2>
+        <p>
+          <a href="about.html" data-curtain><span>Certificates</span></a><!-- leads to About until the certificates are there -->
+          <a href="https://www.linkedin.com/in/bhatt-vishal1995/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a href="mailto:bhattvishal6364@gmail.com"><span>Mail</span></a>
+        </p>
+      </div>
+    </nav>
+  </div>
+
+  <div class="curtain" aria-hidden="true"></div>
+  <script src="js/curtain.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/spotlight.js"></script>
+  <script src="js/float.js"></script>
+</body>
+</html>

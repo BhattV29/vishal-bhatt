@@ -1,0 +1,114 @@
+/* About page. Shared pieces (round menu, curtain, fonts) come from style.css. */
+.about-page body { background: #d8dae1; }
+/* The black part goes on for a while below its text, so the text moves up first; then the light part rises in five
+   uneven columns, with small white squares drifting behind the edge (js/divide.js). Each part has its own colours. */
+.dark { --ground: #0b0b0d; --words: #fff; --faint: #a4a7b2; --rule: #44464e; }
+.light { --ground: #d8dae1; --words: #0b0b0d; --faint: #5a5c65; --rule: #a3a6b0; z-index: 1; display: grid; align-content: center; padding-top: 112px; }
+.dark, .light { position: relative; isolation: isolate; min-height: 100svh; padding-inline: calc((100% - var(--block)) / 2); padding-bottom: 48px; background: var(--ground); color: var(--words); }
+.dark { padding-top: var(--top); min-height: 145svh; padding-bottom: 50svh; }
+.steps { position: absolute; left: 0; right: 0; bottom: calc(100% - 4px); height: 34svh; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.steps i { background: var(--ground); transform-origin: 50% 100%; transform: scaleY(0); border-left: 1px solid var(--rule); }
+.steps i:first-child { border: 0; }
+/* the thin lines between the columns run on a little way into the part itself */
+.light::before, .together::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 84px; --l: linear-gradient(var(--rule) 0 0); background: var(--l) 20% 0, var(--l) 40% 0, var(--l) 60% 0, var(--l) 80% 0; background-size: 1px 100%; background-repeat: no-repeat; }
+/* above the black part but behind the light part (z-index 1), so no squares show on the light */
+.pixels { position: absolute; inset: 0; z-index: 0; mix-blend-mode: difference; pointer-events: none; }
+.pixels i { position: absolute; top: 0; background: #fff; will-change: transform; }
+.pixels .dim { background: #3a3a3a; }
+/* the spotlight: faint on black, soft on light */
+.dark .spotlight.on, .together .spotlight.on { opacity: .035; }
+.light .spotlight.on { opacity: .52; }
+
+/* Everything sits in one centred block: headline, line with the globe, the three areas of expertise, and below them a
+   narrow text beside the photo. The whole photo shows, never trimmed, and fits on one screen. */
+.about-page {
+  --head: clamp(36px, min(5vw, 8.5svh), 92px);           /* headline size */
+  --globe: clamp(72px, min(7.5vw, 13svh), 120px);        /* globe width */
+  --top: 90px;                                           /* clears the round menu button, which ends at 84px */
+  --block: min(clamp(280px, .9052 * (100svh - 120px), 46vw) + 26vw, 1250px);     /* width of the whole block */
+  --photo: clamp(280px, var(--shape) * (100svh - 172px), min(40vw, 600px));      /* the file is small (479px wide), so not larger than this */
+  --shape: 0.9504;                                        /* the photo's width / height */
+  --space: 4vw;
+}
+.about-page main { position: relative; isolation: isolate; overflow: clip; }
+.about-page h1 { max-width: 13.5em; margin-inline: auto; text-align: center; font: 500 var(--head)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+
+/* line and globe */
+.track { position: relative; height: 1px; margin-top: calc(var(--globe) / 2 + 8px); }
+.line { height: 100%; background: var(--rule); transform-origin: 0 50%; }
+.globe { position: absolute; left: 0; top: calc(50% - var(--globe) / 2); width: var(--globe); height: var(--globe); border-radius: 50%; cursor: grab; touch-action: pan-y; }
+.globe:active { cursor: grabbing; }
+.globe:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* text on the left, picture on the right */
+.row { display: grid; grid-template-columns: 1fr var(--photo); gap: 0 var(--space); }
+/* The text runs from the top edge of the photo to its middle: the block is half as high as the photo, the last line stands at its end,
+   and the letters grow with the width of the column (cqw), so that the lines fill it. The 12px are room for the soft edge of the reveal. */
+.lead { align-self: start; container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; height: calc(var(--photo) / var(--shape) / 2 + 24px); margin-block: -12px; padding-block: 12px; line-height: 1.6; }
+.lead p { margin: -.45em 0; font-size: calc(8.2px + 3.69cqw); }      /* -.45em: the capitals meet the edge, not the line around them */
+.lead .always { color: var(--faint); }   /* fainter than the rest, still readable */
+.about-photo { position: relative; aspect-ratio: var(--shape); transform-origin: 0 100%; }
+.about-photo img { width: 100%; height: 100%; }
+.waiting img { visibility: hidden; }
+/* while the text is uncovered from top to bottom (js/about.js) */
+.revealing { --edge: linear-gradient(#000 45%, transparent 54%) 0 0 / 100% 220% no-repeat; -webkit-mask: var(--edge); mask: var(--edge); }
+
+/* expertise: three columns below the headline, clear of the globe */
+.expertise { margin-top: calc(var(--globe) / 2 + clamp(20px, 3.5svh, 44px)); }
+.expertise h2 { font: 500 clamp(32px, 3.75vw, 68px)/1.15 var(--display); letter-spacing: -.03em; }
+.dots { white-space: nowrap; }
+.dots i { font-style: normal; animation: dot 1.8s infinite; }
+.dots i:nth-child(2) { animation-delay: .3s; }
+.dots i:nth-child(3) { animation-delay: .6s; }
+@keyframes dot { 0%, 45%, 100% { opacity: 1; } 15%, 30% { opacity: .08; } }
+.expertise ol { list-style: none; margin: clamp(24px, 4.5svh, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--space); }
+.expertise .no { display: block; padding-bottom: 16px; border-bottom: 1px solid var(--rule); color: var(--faint); font-size: 13px; }
+.expertise h3 { display: flex; align-items: center; gap: .35em; margin: clamp(18px, 3.2svh, 36px) 0 clamp(12px, 2.2svh, 26px); font: 500 clamp(22px, 2.15vw, 40px)/1.2 var(--display); letter-spacing: -.02em; }
+.expertise h3 svg { flex: none; width: .95em; height: .95em; fill: currentColor; }
+.expertise p { margin: 0; font-size: clamp(15px, 1.2vw, 21px); line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+
+@media (max-width: 820px) {
+  .expertise p { font-size: 16px; }
+  .expertise ol { grid-template-columns: 1fr; gap: 52px; }
+  .expertise .no { padding-bottom: 16px; }
+  .expertise h3 { margin: 24px 0 14px; }
+  .dark, .light { padding-inline: var(--gutter); }
+  .dark { padding-top: 100px; }
+  .about-page h1 { max-width: 8.6em; }
+  .track { margin-top: calc(var(--globe) * .5 + 10px); }
+  .row { grid-template-columns: 1fr; }
+  .lead { container-type: normal; display: block; height: auto; margin-block: 0; padding-block: 0; }
+  .lead p { margin: 0; font-size: 18px; }
+  .lead .always { margin-top: 1.4em; }
+  .about-photo { margin-top: 24px; }
+}
+
+/* ---------- The ending: "Let's work together", after dennissnellenberg.com ----------
+   Black that rises over the light part in columns, as the light did over the black but mirrored (js/divide.js), with the ways to get in touch (js/together.js moves it). */
+.light { min-height: 136svh; padding-bottom: calc(48px + 36svh); }     /* room below the photo, so the columns (34svh at most) never cover it */
+.together { --ground: #0b0b0d; --faint: #a4a7b2; --rule: #44464e; position: relative; z-index: 2; background: var(--ground); color: #fff; }
+.together::before { height: 44px; }     /* shorter here, clear of the heading */
+/* a little taller than the screen, so at the end of the page everything is black: columns and lines have scrolled away */
+.drift { min-height: calc(100svh + 46px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(110px, 14svh, 150px) clamp(64px, 11svh, 120px); }
+.invite, .stripe, .ways { width: var(--block); margin-inline: auto; }
+.invite { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.together h2 { max-width: 7em; font: 500 clamp(44px, 6.4vw, 118px)/1.08 var(--display); letter-spacing: -.03em; }
+.together .face { display: inline-block; vertical-align: -.1em; width: .86em; margin-right: .22em; }
+.arrow { flex: none; width: 20px; height: 20px; margin-bottom: 1.4vw; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.stripe { position: relative; height: 1px; margin-top: clamp(70px, 10svh, 110px); background: var(--rule); }
+.slide { position: absolute; z-index: 1; right: 9%; top: 0; }
+.slide .touch { margin-top: -50%; }
+.pill:focus-visible { outline-color: #fff; }
+.ways { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(84px, 12svh, 120px); }
+.pill { border-radius: 99px; color: #fff; text-decoration: none; }
+.pill span { display: block; position: relative; isolation: isolate; overflow: hidden; padding: 1.35em 2.2em; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--rule); text-align: center; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.4; }
+/* blue rises on hover, as in the other buttons */
+.pill span::before { content: ""; position: absolute; z-index: -1; left: -10%; top: -50%; width: 120%; height: 200%; border-radius: 50%; background: var(--blue); transform: translateY(100%); transition: transform .5s cubic-bezier(.45, 0, .2, 1); }
+.pill:focus-visible span::before { transform: none; }
+@media (hover: hover) { .pill:hover span::before { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pill span::before { transition: none; } }
+@media (max-width: 820px) {
+  .invite, .stripe, .ways { width: auto; margin-inline: var(--gutter); }
+  .ways { flex-direction: column; }
+}

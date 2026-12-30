@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="about-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Vishal Bhatt</title>
+  <meta name="description" content="Vishal Bhatt is an IT and fintech professional skilled in business analysis and software testing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Red+Hat+Text:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script>
+    // Arriving through the black curtain: start covered, js/curtain.js lifts it.
+    if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("covered");
+  </script>
+</head>
+<body>
+  <main>
+    <!-- the black part; its text moves up first, then the light part rises (js/divide.js) -->
+    <div class="dark">
+    <div class="spotlight" aria-hidden="true"></div>
+    <h1>Helping brands thrive in the digital world.</h1>
+
+    <!-- The underline, with a globe that rolls along it. Drag it, or use the arrow keys. -->
+    <div class="track">
+      <div class="line"></div>
+      <canvas class="globe" tabindex="0" role="img" aria-label="Globe. Drag it, or use the left and right arrow keys, to roll it along the line."></canvas>
+    </div>
+
+    <section class="expertise" aria-labelledby="expertise-title">
+      <h2 id="expertise-title">My area of expertise includes<span class="dots"><i>.</i><i>.</i><i>.</i></span></h2>
+      <ol>
+        <li>
+          <span class="no">01</span>
+          <h3>Business analysis</h3>
+          <p>I turn business needs into clear, well defined requirements, so everyone agrees on what is being built and why.</p>
+        </li>
+        <li>
+          <span class="no">02</span>
+          <h3>Quality analysis</h3>
+          <p>I test software thoroughly against those requirements, finding problems early and confirming that everything works as it should.</p>
+        </li>
+        <li>
+          <span class="no">03</span>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.800 7.600 16.400 11.200 24 12C16.400 12.800 12.800 16.400 12 24C11.200 16.400 7.600 12.800 0 12C7.600 11.200 11.200 7.600 12 0Z"/></svg>The full package</h3>
+          <p>From the first requirement to the final test, I follow the work all the way through, so nothing gets lost in between.</p>
+        </li>
+      </ol>
+    </section>
+
+    </div>
+
+    <div class="light">
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="row">
+      <div class="lead">
+        <p>An IT and fintech professional skilled in translating business needs into well defined requirements and ensuring software quality through comprehensive testing and validation.</p>
+        <p class="always">Always Exploring...</p>
+      </div>
+      <!-- js/about.js: on scroll the photo blooms from a pixel while the text is uncovered from top to bottom -->
+      <div class="about-photo"><img src="images/about-smile-bw.webp" width="479" height="504" alt="Black and white portrait of Vishal Bhatt in a denim shirt, smiling."></div>
+    </div>
+    </div>
+
+    <!-- the ending: black rises in columns over the light part (js/divide.js); js/together.js moves its content on scroll -->
+    <section class="together" aria-labelledby="together-title">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="drift">
+        <div class="invite">
+          <h2 id="together-title"><span class="face" aria-hidden="true"></span>Let’s work together</h2>
+          <svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 1 1 13M1 3.800V13h9.200"/></svg>
+        </div>
+        <div class="stripe"><div class="slide"><a class="btn touch" href="contact.html" data-curtain><span>Get in touch</span></a></div></div>
+        <p class="ways">
+          <a class="pill" href="mailto:bhattvishal6364@gmail.com"><span>bhattvishal6364@gmail.com</span></a>
+          <a class="pill" href="tel:+917001296344"><span>+91 70012 96344</span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="orb-wrap">
+    <button class="orb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="orb-menu"><span><i></i><i></i></span></button>
+    <nav class="orb-menu" id="orb-menu" aria-label="Sections"><ul>
+      <li><a href="index.html#top" data-curtain><span>Home</span></a></li>
+      <li><a href="index.html#skills" data-curtain><span>Skills</span></a></li>
+      <li><a href="index.html#projects" data-curtain><span>Projects</span></a></li>
+      <li><a href="contact.html" data-curtain><span>Contact</span></a></li>
+    </ul>
+      <div class="socials">
+        <h2>Socials</h2>
+        <p>
+          <a href="about.html" data-curtain><span>Certificates</span></a><!-- leads to About until the certificates are there -->
+          <a href="https://www.linkedin.com/in/bhatt-vishal1995/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a href="mailto:bhattvishal6364@gmail.com"><span>Mail</span></a>
+        </p>
+      </div>
+    </nav>
+  </div>
+
+  <div class="curtain" aria-hidden="true"></div>
+  <script src="js/curtain.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/land.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/smooth.js"></script>
+  <script src="js/divide.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/together.js"></script>
+  <script src="js/spotlight.js"></script>
+</body>
+</html>

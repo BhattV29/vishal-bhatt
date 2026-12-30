@@ -1,0 +1,58 @@
+/* Contact page, after dennissnellenberg.com/contact: contact.html, and the last page of index.html (.ending). Shared pieces (round menu, buttons, curtain, fonts) come from style.css. */
+.contact-page { --faint: #a4a7b2; --rule: #44464e;
+  --head: clamp(42px, 6.4vw, 118px);          /* headline size */
+  --photo: clamp(84px, 7.6vw, 130px); }       /* round photo */
+.contact-page body { min-height: 100svh; background: #0b0b0d; color: #fff; }
+.contact-page .spotlight.on { opacity: .035; }          /* as faint as on the black parts of the About page */
+.contact-page .sheet { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 0 clamp(48px, 9vw, 150px); align-items: start;
+  width: min(74vw, 1250px); margin-inline: auto; padding: clamp(120px, 24svh, 230px) 0 clamp(80px, 14svh, 150px); }
+.contact-page .sheet > :is(h1, h2) { grid-area: 1 / 1 / 2 / -1; max-width: 8.5em; font: 500 var(--head)/1.08 var(--display); letter-spacing: -.03em; }
+
+/* the questions: numbered, with a thin line above each */
+.contact-page form { margin-top: clamp(64px, 14svh, 130px); counter-reset: ask; }
+.contact-page .ask { position: relative; counter-increment: ask; padding: clamp(28px, 4.4svh, 42px) 0 clamp(24px, 4svh, 38px) clamp(44px, 4.6vw, 80px); border-top: 1px solid var(--rule); }
+.contact-page .ask::before { content: "0" counter(ask); position: absolute; left: 0; line-height: 1.9; font-size: 13px; color: var(--faint); }
+.contact-page label { display: block; font: 500 clamp(20px, 1.6vw, 28px)/1.3 var(--display); letter-spacing: -.01em; }
+.contact-page label [aria-hidden] { color: var(--faint); }
+/* text that floats while the cursor is over it (js/float.js) */
+.contact-page label, .contact-page address :is(h2, h3) { width: fit-content; }
+.contact-page .word-hit { display: inline-block; }
+.contact-page .skin { display: block; }
+.contact-page input, .contact-page textarea { display: block; width: 100%; margin-top: 8px; padding: 8px 0; border: 0; border-radius: 0; background: none; color: #fff; font: 400 clamp(17px, 1.45vw, 25px)/1.5 var(--text); }
+.contact-page textarea { resize: none; overflow: hidden; }                    /* js/contact.js lets it grow with the message */
+/* the line above the question being answered lights up instead of an outline */
+.contact-page .ask::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.45, 0, .2, 1); }
+.contact-page .ask:focus-within::after { transform: none; }
+.contact-page input:focus-visible, .contact-page textarea:focus-visible { outline: none; }
+.contact-page input:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: inset 0 0 0 99px #0b0b0d; caret-color: #fff; }
+
+.contact-page .send { position: relative; height: 1px; margin-top: clamp(40px, 7svh, 80px); background: var(--rule); }
+.contact-page .send .btn { position: absolute; right: 6%; top: 0; transform: translateY(-50%); }
+.contact-page .after { scroll-margin-bottom: 40px; min-height: 3.2em; margin-top: calc(clamp(140px, 12vw, 210px) / 2 + 28px); font-size: 17px; line-height: 1.6; }
+.contact-page .after a { text-underline-offset: 3px; }
+
+/* right side: his photo, level with the first line of the headline, and the contact details, level with the first question */
+.contact-page .face { grid-area: 1 / 2; width: var(--photo); margin-top: calc((var(--head) * 1.08 - var(--photo)) / 2); }
+.contact-page address { margin-top: clamp(64px, 14svh, 130px); font-style: normal; font-size: clamp(16px, 1.2vw, 20px); }
+.contact-page address :is(h2, h3) { margin-bottom: 10px; font: 400 14px/1.4 var(--text); color: var(--faint); }
+.contact-page address a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.contact-page address span { display: block; background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+.contact-page address a:hover span, .contact-page address a:focus-visible span { background-size: 100% 1px; }
+
+@media (max-width: 960px) {
+  .contact-page .sheet { grid-template-columns: minmax(0, 1fr); width: auto; margin-inline: var(--gutter); padding: 130px 0 72px; }
+  .contact-page form { margin-top: 56px; }
+  .contact-page .sheet > :is(h1, h2), .contact-page .face { grid-area: auto; }
+  .contact-page .face { margin-top: 24px; }
+  .contact-page address { margin-top: 24px; }
+  .contact-page address a { padding: 8px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-page .ask::after, .contact-page address span { transition: none; } }
+
+/* ---------- As the last page of the home page ---------- */
+.ending { --ground: #0b0b0d; position: relative; z-index: 2; isolation: isolate; min-height: 100svh; background: var(--ground); color: #fff; }      /* over Skills (z-index 1) */
+/* black columns that rise over the blue of Skills (js/rise.js), and the thin lines that run on into the page */
+.ending .steps { position: absolute; left: 0; right: 0; bottom: calc(100% - 4px); height: 34svh; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.ending .steps i { background: var(--ground); transform-origin: 50% 100%; transform: scaleY(0); border-left: 1px solid var(--rule); }
+.ending .steps i:first-child { border: 0; }
+.ending::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 44px; --l: linear-gradient(var(--rule) 0 0); background: var(--l) 20% 0, var(--l) 40% 0, var(--l) 60% 0, var(--l) 80% 0; background-size: 1px 100%; background-repeat: no-repeat; }

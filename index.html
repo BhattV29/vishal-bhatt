@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal Bhatt | QA tester and business analyst</title>
+  <meta name="description" content="Vishal Bhatt is a QA tester and business analyst who turns business needs into clear requirements and makes sure the software works.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Red+Hat+Text:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script>
+    // Arriving through the black curtain: start covered, js/curtain.js lifts it.
+    if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("covered");
+    // The opening plays once in a visit, and not when a link leads further down the page (js/opening.js).
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("hero-seen") && (!location.hash || location.hash === "#top")) {
+      document.documentElement.classList.add("building");
+      // Safety net: if js/opening.js never starts, show the finished hero.
+      window.heroFallback = setTimeout(() => document.documentElement.classList.remove("building"), 4000);
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HERO. This is the finished picture; js/opening.js plays the film before it: the eye, the falling line, the burst. -->
+  <section class="hero" id="top">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+
+    <header class="nav">
+      <nav aria-label="Main">
+        <a href="about.html" data-curtain><span>About</span></a>
+        <a href="#skills"><span>Skills</span></a>
+        <a href="#projects"><span>Projects</span></a>
+        <a href="#contact" data-curtain><span>Contact</span></a>
+      </nav>
+    </header>
+
+    <div class="film" aria-hidden="true"><canvas class="light-layer"></canvas><canvas class="line-layer"></canvas></div>
+    <div class="gaze" aria-hidden="true"><canvas></canvas></div><!-- the eyeball beside the name: js/gaze.js -->
+
+    <div class="ending-words">
+      <h1><span>Hi,</span> I am Vishal Bhatt.</h1>
+      <p class="under">This is my portfolio</p>
+    </div>
+
+  </section>
+
+
+  <section class="canvas note" id="note" aria-label="My aspiration">
+    <p>I aspire to build a career that allows me to leverage my knowledge, continuously learn, embrace innovation, and enhance my professional skills.</p>
+    <a class="btn" href="about.html" data-curtain><span>About Me</span></a>
+  </section>
+
+  <!-- PROJECTS: a 3D corridor walked by scrolling (js/projects.js). To add a project, copy one <li> in .works, give it a picture
+       (with its real width and height) and a colour. To use your own picture, replace the file in images/projects/. -->
+  <section class="projects" aria-labelledby="projects-title">
+    <span class="arrive" id="projects"></span><!-- menu links land here, where the heading stands complete -->
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="top"><h2 id="projects-title">Projects</h2><p>Banking, card payments and AI</p></div>
+      <button class="lamp" type="button" aria-pressed="false" aria-label="White corridor"></button>
+      <div class="now">
+        <p class="count" aria-hidden="true"></p>
+        <p class="title" aria-live="polite"></p>
+        <button class="open" type="button">Open project</button><!-- seen only when reached with the Tab key; everyone else selects the picture -->
+      </div>
+      <nav class="index" aria-label="Projects"><i class="walked" aria-hidden="true"></i><ol class="ticks"></ol></nav>
+      <!-- the opening: black, a blue dot, .PROJECTS slides out from behind it, then the view goes through the dot into the corridor -->
+      <div class="gate" aria-hidden="true"><i class="dot"></i><div class="spotlight"></div><p>PROJECTS</p></div>
+      <!-- the way out: the light at the end of the corridor, which goes on as the white page of the Skills section -->
+      <div class="outside" aria-hidden="true"><i></i></div>
+      <div class="tag" aria-hidden="true"><i></i>Open <b></b></div>
+    </div>
+    <ol class="works">
+      <li data-colour="#2a9df4">
+        <img src="images/projects/citibank.jpg" width="365" height="547" alt="A Citi branch on a city street, with the blue Citi sign above its windows" loading="lazy">
+        <h3>Citibank</h3>
+        <p class="about-it">Turning business requirements into clear stories, documents and process flows.</p>
+        <dl><div><dt>Documents</dt><dd>BRD, FRD, SRS, RTM</dd></div><div><dt>Tools</dt><dd>JIRA, Balsamiq, UML</dd></div><div><dt>Method</dt><dd>Agile, Waterfall</dd></div></dl>
+        <ul>
+          <li>Translated business needs into User Stories, BRDs, FRDs, and SRS.</li>
+          <li>Defined acceptance criteria and managed JIRA backlogs and Agile ceremonies.</li>
+          <li>Led stakeholder discussions and requirement-gathering sessions.</li>
+          <li>Conducted gap, scope, impact, and UML analysis.</li>
+          <li>Performed AS-IS/TO-BE analysis and process optimization.</li>
+          <li>Collaborated with cross-functional teams for solution delivery.</li>
+          <li>Supported sprint planning and prepared Use Cases, Process Flows, RTM, and CRs.</li>
+          <li>Created Balsamiq wireframes and validated requirements through client workshops.</li>
+        </ul>
+      </li>
+      <li data-colour="#2f7bff">
+        <img src="images/projects/indeval.jpg" width="400" height="400" alt="The glass dome of the stock exchange building in Mexico City, with share prices over it" loading="lazy">
+        <h3>Indeval Bank</h3>
+        <p class="about-it">Studied how the bank worked, and proposed better workflows.</p>
+        <dl><div><dt>Documents</dt><dd>BRD, FRD, SRS, RTM</dd></div><div><dt>Tools</dt><dd>JIRA, Balsamiq, UML</dd></div><div><dt>Method</dt><dd>Waterfall</dd></div></dl>
+        <ul>
+          <li>Led stakeholder discussions and requirement workshops.</li>
+          <li>Optimized business processes through AS-IS/TO-BE analysis.</li>
+          <li>Managed JIRA backlogs, user stories, and acceptance criteria.</li>
+          <li>Created Balsamiq wireframes and mockups.</li>
+          <li>Coordinated cross-functional teams for solution delivery.</li>
+          <li>Conducted gap, scope, and impact analysis using UML.</li>
+          <li>Prepared Use Cases, workflows, RTM, and change requests.</li>
+          <li>Developed BRDs, FRDs, SRS, and User Stories.</li>
+        </ul>
+      </li>
+      <li data-colour="#ff2d3f">
+        <img src="images/projects/prosa-pink.webp" width="1200" height="900" alt="The PROSA Academia logo in white and red on dark pink" loading="lazy">
+        <h3>PROSA Americas</h3>
+        <p class="about-it">Requirements and testing for debit and credit card payment processing.</p>
+        <dl><div><dt>Documents</dt><dd>BRD, FRD, User Stories</dd></div><div><dt>Testing</dt><dd>UAT, functional validation</dd></div><div><dt>Field</dt><dd>Debit and credit cards</dd></div></dl>
+        <ul>
+          <li>Gathered requirements for debit and credit card payment systems.</li>
+          <li>Analyzed card transaction, authorization, and settlement workflows.</li>
+          <li>Managed UAT, defect tracking, and functional validation.</li>
+          <li>Prepared BRDs, FRDs, User Stories, and functional specifications.</li>
+          <li>Coordinated with development and QA teams for payment integrations.</li>
+        </ul>
+      </li>
+      <li data-colour="#ff2626">
+        <img src="images/projects/mufg.jpg" width="597" height="335" alt="The MUFG sign on a green wall at the top of an office building" loading="lazy">
+        <h3>MUFG Americas</h3>
+        <p class="about-it">Following card transactions from authorization to settlement, and testing them.</p>
+        <dl><div><dt>Documents</dt><dd>BRD, FRD, User Stories</dd></div><div><dt>Testing</dt><dd>UAT, defect tracking</dd></div><div><dt>Field</dt><dd>Debit and credit cards</dd></div></dl>
+        <ul>
+          <li>Coordinated teams for card payment integration.</li>
+          <li>Analyzed transaction and settlement workflows.</li>
+          <li>Prepared BRDs, FRDs, and User Stories.</li>
+          <li>Managed UAT and defect resolution.</li>
+          <li>Gathered requirements for card payment solutions.</li>
+        </ul>
+      </li>
+      <li data-colour="#b44dff">
+        <img src="images/projects/ai-agent.webp" width="1440" height="1080" alt="A workflow that checks sheets, picks a path and sends a message to a phone" loading="lazy">
+        <h3>AI Agent</h3>
+        <p class="about-it">An AI agent that automates monthly reminders for household expenses and bill payments.</p>
+        <dl><div><dt>Built with</dt><dd>Make.com</dd></div><div><dt>Connects</dt><dd>Google Sheets, Telegram</dd></div><div><dt>Result</dt><dd>Monthly bill reminders</dd></div></dl>
+        <ul>
+          <li>Developed an AI agent in Make.com for monthly bills and reminders.</li>
+          <li>Set up an HTTP request connection for communication between services.</li>
+          <li>The workflow chooses its path: a new month, a reminder or a monthly summary.</li>
+          <li>Reminders are sent as Telegram messages.</li>
+        </ul>
+      </li>
+    </ol>
+    <dialog aria-labelledby="work-name">
+      <button class="close" type="button" aria-label="Close"></button>
+      <div class="card">
+        <div class="body"></div>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- SKILLS: the word SKILLS comes closer on a white page, then five scenes, moved by scrolling (js/skills.js): a ribbon of cards, two piles, a ring, a tunnel, then the grid.
+       To add a skill, copy one <li> in .deck; data-art names its picture in js/skills-art.js; the name in <b> is read out by screen readers and shown when the card is opened.
+       .line is the sentence shown when the card is opened; .used are the projects, taken from the project descriptions. -->
+  <section class="skills" aria-labelledby="skills-title">
+    <span class="arrive" id="skills"></span><!-- menu links land here, where the word SKILLS stands complete -->
+    <div class="ride">
+      <div class="scene light">
+        <div class="night" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="blue" aria-hidden="true"></div>
+        <div class="spotlight" aria-hidden="true"></div>
+        <svg width="0" height="0" aria-hidden="true"><filter id="streak" x="-60%" y="-10%" width="220%" height="120%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
+        <p class="word-skills" aria-hidden="true">SKILLS</p>
+        <!-- one <span> per line; the <br> are used on phones only -->
+        <p class="claim"><span>Skills play <br>a crucial role</span> <span>in transforming <br>requirements</span> <span>into <em>functional <br>software.</em></span></p>
+        <canvas aria-hidden="true"></canvas>
+        <div class="pile part">
+          <p class="say"><span>The right skills <mark>bridge</mark></span> <span><mark>the gap</mark> between ideas</span> <span>and <mark>functional software.</mark></span></p><!-- one <span> per line -->
+        </div>
+        <div class="round part">
+          <p class="say">Clear on paper.<br><em>Proven in testing.</em></p>
+          <p class="more">From the first conversation to the final sign-off, every step has its skill.</p>
+          <a href="#all-skills">See all skills</a>
+        </div>
+        <div class="deep part">
+          <p class="say">Good software starts with good questions. I ask them early, write the answers down clearly and test the result, so nothing gets lost on the way.</p>
+          <dl><div><dt>Skills</dt><dd></dd></div><div><dt>Projects</dt><dd></dd></div></dl>
+        </div>
+      </div>
+    </div>
+    <span class="arrive" id="all-skills"></span><!-- links to the grid land here, where it stands complete -->
+    <div class="shelf">
+      <div class="spotlight" aria-hidden="true"></div>
+      <h2 id="skills-title">My skills</h2>
+      <ol class="deck">
+        <li data-art="usecase">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Use Case (UML)</b></button>
+          <p class="line">Diagrams that show who uses a system and what each person can do with it.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="documents">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">BRD | FRD | FSD | SRS</b></button>
+          <p class="line">The documents that carry a business need through to a precise software specification.</p><p class="used">Citibank, Indeval Bank, PROSA Americas, MUFG Americas</p>
+        </li>
+        <li data-art="epics">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Epics</b></button>
+          <p class="line">Large pieces of work, divided into stories that a team can finish in a sprint.</p>
+        </li>
+        <li data-art="elicitation">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Requirement Elicitation &amp; Gathering</b></button>
+          <p class="line">Interviews and workshops that bring out what people really need.</p><p class="used">Citibank, Indeval Bank, PROSA Americas, MUFG Americas</p>
+        </li>
+        <li data-art="testing">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Manual Testing (UAT)</b></button>
+          <p class="line">Checking with the people who will use it that the software does what was agreed.</p><p class="used">PROSA Americas, MUFG Americas</p>
+        </li>
+        <li data-art="stories">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">User Stories</b></button>
+          <p class="line">Requirements told from the user’s side, with clear acceptance criteria.</p><p class="used">Citibank, Indeval Bank, PROSA Americas, MUFG Americas</p>
+        </li>
+        <li data-art="methods">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Agile &amp; Waterfall Methodologies</b></button>
+          <p class="line">Working in short rounds or in fixed stages, whichever suits the project.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="process">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Process Modelling</b></button>
+          <p class="line">Maps of how work flows today and how it should flow tomorrow.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="gap">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Gap Analysis</b></button>
+          <p class="line">Comparing where the business is with where it needs to be, and naming what is missing.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="wireframes">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Wireframes &amp; Mockups</b></button>
+          <p class="line">Simple screen layouts, so everyone agrees on the design before it is built.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="sdlc">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">SDLC Life Cycle</b></button>
+          <p class="line">Following software through every stage, from the first plan to its release.</p>
+        </li>
+        <li data-art="stakeholders">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Stakeholder Management</b></button>
+          <p class="line">Keeping business and technical teams informed, heard and in agreement.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="release">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Release Planning</b></button>
+          <p class="line">Deciding what goes out, in which version and when.</p>
+        </li>
+        <li data-art="scrum">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Scrum - Agile</b></button>
+          <p class="line">Short sprints, a shared board and regular meetings that keep a team moving.</p><p class="used">Citibank</p>
+        </li>
+        <li data-art="priority">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Requirement Prioritization</b></button>
+          <p class="line">Sorting what must be done now from what can wait.</p>
+        </li>
+        <li data-art="sprint">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Sprint Planning / Review</b></button>
+          <p class="line">Choosing the work for each sprint, then looking at the result together.</p><p class="used">Citibank</p>
+        </li>
+        <li data-art="impact">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Impact Analysis</b></button>
+          <p class="line">Finding out what else a change will touch before it is made.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="analysis">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Requirement Analysis</b></button>
+          <p class="line">Reading requirements closely until each one is clear, complete and testable.</p>
+        </li>
+        <li data-art="scope">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Scope Management</b></button>
+          <p class="line">Agreeing on what is in and what is out, and keeping to it.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+        <li data-art="trace">
+          <button type="button"><span class="art" aria-hidden="true"></span><b class="said">Requirement Traceability</b></button>
+          <p class="line">Linking every requirement to its design and its test, so none is lost.</p><p class="used">Citibank, Indeval Bank</p>
+        </li>
+      </ol>
+    </div>
+    <dialog aria-labelledby="skill-name">
+      <div class="spotlight" aria-hidden="true"></div>
+      <button class="shut" type="button" aria-label="Close"></button>
+      <div class="big"><div class="art" aria-hidden="true"></div><div class="about-skill"><h3 id="skill-name"></h3><p class="line"></p><p class="used"></p></div></div>
+    </dialog>
+  </section>
+  <!-- CONTACT, the last page: the same as contact.html (change both). Looks: css/contact.css; the black columns: js/rise.js -->
+  <section class="ending contact-page" id="contact" aria-labelledby="contact-title">
+    <div class="sheet">
+    <h2 id="contact-title">Let’s start a project together</h2>
+
+    <!-- js/contact.js sends the answers to Vishal's inbox through Web3Forms.
+         A * marks an answer that is needed. -->
+    <form action="mailto:bhattvishal6364@gmail.com" method="post" enctype="text/plain">
+      <div class="ask"><label for="name">What’s your name? <span aria-hidden="true">*</span></label><input id="name" name="Name" autocomplete="name" required></div>
+      <div class="ask"><label for="email">What’s your email? <span aria-hidden="true">*</span></label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="ask"><label for="company">What’s the name of your organization?</label><input id="company" name="Organization" autocomplete="organization"></div>
+      <div class="ask"><label for="service">What services are you looking for?</label><input id="service" name="Services"></div>
+      <div class="ask"><label for="message">Your message <span aria-hidden="true">*</span></label><textarea id="message" name="Message" rows="4" maxlength="1500" required></textarea></div>
+      <div class="send"><button class="btn touch" type="submit"><span>Send it!</span></button></div>
+      <p class="after" role="status"></p>
+    </form>
+
+    <div class="face" role="img" aria-label="Vishal Bhatt"></div>
+    <address>
+      <h3>Contact details</h3>
+      <p><a href="mailto:bhattvishal6364@gmail.com"><span>bhattvishal6364@gmail.com</span></a></p>
+      <p><a href="tel:+917001296344"><span>+91 70012 96344</span></a></p>
+    </address>
+    </div>
+  </section>
+
+  <!-- On scroll the hero menu gathers into this round button (js/menu.js). About is left out: page two has its own button. -->
+  <div class="orb-wrap">
+    <button class="orb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="orb-menu"><span><i></i><i></i></span></button>
+    <nav class="orb-menu" id="orb-menu" aria-label="Sections"><ul><!-- data-at: hidden while the visitor is in that section (js/menu.js) -->
+      <li><a href="#top" data-curtain><span>Home</span></a></li>
+      <li data-at="#note"><a href="about.html" data-curtain><span>About</span></a></li><!-- that page has its own About Me button -->
+      <li data-at=".skills"><a href="#skills"><span>Skills</span></a></li>
+      <li data-at=".projects"><a href="#projects"><span>Projects</span></a></li>
+      <li data-at="#contact"><a href="#contact" data-curtain><span>Contact</span></a></li>
+    </ul>
+      <div class="socials">
+        <h2>Socials</h2>
+        <p>
+          <a href="about.html" data-curtain><span>Certificates</span></a><!-- leads to About until the certificates are there -->
+          <a href="https://www.linkedin.com/in/bhatt-vishal1995/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a href="mailto:bhattvishal6364@gmail.com"><span>Mail</span></a>
+        </p>
+      </div>
+    </nav>
+  </div>
+
+  <div class="curtain" aria-hidden="true"></div>
+  <script src="js/curtain.js"></script>
+  <script src="js/gaze.js"></script>
+  <script src="js/opening.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/skills-art.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/rise.js"></script>
+  <script src="js/spotlight.js"></script>
+  <script src="js/float.js"></script>
+</body>
+</html>
